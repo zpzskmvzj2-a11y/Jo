@@ -1,0 +1,45 @@
+{
+  "entities": {
+    "Post": {
+      "title": "Leak Post",
+      "description": "A post containing leaked articles, photos, or videos.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "The title of the leak." },
+        "excerpt": { "type": "string", "description": "A short summary for previews." },
+        "content": { "type": "string", "description": "The full article content in Markdown." },
+        "type": { "type": "string", "enum": ["article", "photo", "video"], "description": "The format of the leak." },
+        "mediaUrl": { "type": "string", "description": "URL for photos or videos." },
+        "category": { "type": "string", "description": "E.g., Government, Corporate, Secret Society." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the post was created." },
+        "authorId": { "type": "string", "description": "UID of the admin who posted it." },
+        "status": { "type": "string", "enum": ["draft", "published"], "description": "Visibility of the post." },
+        "seoTitle": { "type": "string", "description": "Custom SEO title." },
+        "seoDescription": { "type": "string", "description": "Custom SEO description." }
+      },
+      "required": ["title", "type", "createdAt", "authorId", "status"]
+    },
+    "Setting": {
+      "title": "Site Setting",
+      "description": "Global configuration for the website.",
+      "type": "object",
+      "properties": {
+        "siteName": { "type": "string" },
+        "accentColor": { "type": "string" },
+        "seoDescription": { "type": "string" },
+        "footerText": { "type": "string" },
+        "socialLinks": { "type": "object" }
+      }
+    }
+  },
+  "firestore": {
+    "posts": {
+      "schema": "Post",
+      "description": "Collection of all news and leak posts."
+    },
+    "settings": {
+      "schema": "Setting",
+      "description": "Global site configuration document (id: 'global')."
+    }
+  }
+}
